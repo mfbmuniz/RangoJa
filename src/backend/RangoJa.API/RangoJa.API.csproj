@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\RangoJa.Contracts\RangoJa.Contracts.csproj" />
+        <ProjectReference Include="..\RangoJa.Core\RangoJa.Core.csproj" />
+    </ItemGroup>
+	
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="Middlewares\" />
+	  <Folder Include="Filters\" />
+	  <Folder Include="Swagger\" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+	</ItemGroup>
+	
+
+ 
+
+</Project>

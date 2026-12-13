@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="RangoJa.API/RangoJa.API.csproj" Id="214f6dc2-68ac-4b4d-bdb4-1c6faa0ea2fd" />
+    <Project Path="RangoJa.App/RangoJa.App.csproj" Id="319ef4e5-8af9-428e-a017-4eab9cec4a81" />
+    <Project Path="RangoJa.Contracts/RangoJa.Contracts.csproj" Id="3c95e82c-fca6-4578-a3bd-656aca73b1ee" />
+    <Project Path="RangoJa.Core/RangoJa.Core.csproj" Id="1765784f-5afe-4d78-a28b-cd3e29024610" />
+    <Project Path="RangoJa.Domain/RangoJa.Domain.csproj" Id="adb51e18-051c-417b-8aa7-e4d6fd6f871a" />
+    <Project Path="RangoJa.Infrastructure/RangoJa.Infrastructure.csproj" Id="4ce89558-b96b-41b6-b2f6-18cd1357a99a" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="RangoJa.IntegrationTests/RangoJa.IntegrationTests.csproj" Id="89506914-3087-41c0-a3d9-15707f89850a" />
+    <Project Path="RangoJa.UnitTests/RangoJa.UnitTests.csproj" Id="9b66c42e-4762-4114-8756-8cc800be24be" />
+  </Folder>
+</Solution>

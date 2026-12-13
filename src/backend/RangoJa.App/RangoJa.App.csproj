@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RangoJa.API\RangoJa.API.csproj" />
+    <ProjectReference Include="..\RangoJa.Core\RangoJa.Core.csproj" />
+    <ProjectReference Include="..\RangoJa.Domain\RangoJa.Domain.csproj" />
+    <ProjectReference Include="..\RangoJa.Infrastructure\RangoJa.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Configuration\" />
+    <Folder Include="DependencyInjection\" />
+  </ItemGroup>
+
+</Project>
