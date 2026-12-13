@@ -13,17 +13,28 @@
 
   <ItemGroup>
     <Folder Include="Integrations\" />
-    <Folder Include="Extensions\" />
-    <Folder Include="Persistence\Database\" />
     <Folder Include="Persistence\Migrations\" />
     <Folder Include="Persistence\Seeds\" />
     <Folder Include="Persistence\Scripts\" />
-    <Folder Include="Persistence\Repositories\" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.100" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
+	
+	<ItemGroup>
+		<EmbeddedResource Include="Persistence\Seeds\**\*.sql" />
+	</ItemGroup>
 
 </Project>

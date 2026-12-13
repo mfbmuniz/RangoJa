@@ -8,13 +8,9 @@ namespace RangoJa.API.Extensions;
 
 public static class ApiExtensions
 {
-    public static IServiceCollection AddApi(
-        this IServiceCollection services)
+    public static IServiceCollection AddApi(this IServiceCollection services)
     {
-        services
-            .AddControllers()
-            .AddApplicationPart(
-                typeof(ApiExtensions).Assembly);
+        services.AddControllers().AddApplicationPart(typeof(ApiExtensions).Assembly);
 
         services.AddEndpointsApiExplorer();
 
@@ -23,8 +19,7 @@ public static class ApiExtensions
         return services;
     }
 
-    public static WebApplication UseApi(
-        this WebApplication app)
+    public static WebApplication UseApi(this WebApplication app)
     {
         app.UseSwagger();
 
