@@ -10,4 +10,8 @@
     <Folder Include="DTOs\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\RangoJa.Domain\RangoJa.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

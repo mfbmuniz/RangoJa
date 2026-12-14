@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using RangoJa.Domain.Entities;
+using RangoJa.Domain.Enums;
 
 namespace RangoJa.Infrastructure.Persistence.Database;
 
@@ -57,6 +60,8 @@ public sealed class DatabaseInitializer
         {
             foreach (var resource in resources)
             {
+                if (resource.EndsWith(".S002_Demonstration.sql", StringComparison.Ordinal))
+                    SeedDemonstrationUsers();
                 using var stream =assembly.GetManifestResourceStream(resource)?? throw new InvalidOperationException($"Script não encontrado: {resource}");
 
                 using var reader = new StreamReader(stream);
@@ -77,5 +82,28 @@ public sealed class DatabaseInitializer
         }
 
         Console.WriteLine("[Database] Seeds concluídos.");
+    }
+
+    private void SeedDemonstrationUsers()
+    {
+        var hasher = new PasswordHasher<User>();
+        var users = new (string Name, string Email)[]
+        {
+            ("Administrator", "admin@rangoja.example"),
+            ("Developer", "dev@rangoja.example"),
+            ("Client", "client@rangoja.example"),
+            ("Restaurant Owner", "owner@rangoja.example"),
+            ("Restaurant Employee", "employee@rangoja.example"),
+            ("Delivery Boy", "delivery@rangoja.example"),
+            ("Technical Support", "support@rangoja.example")
+        };
+        foreach (var (name, email) in users)
+        {
+            if (_context.Users.IgnoreQueryFilters().Any(x => x.Email == email)) continue;
+            var user = new User { Name = name, Email = email, UserStatus = UserStatus.Active };
+            user.PasswordHash = hasher.HashPassword(user, "123456");
+            _context.Users.Add(user);
+        }
+        _context.SaveChanges();
     }
 }

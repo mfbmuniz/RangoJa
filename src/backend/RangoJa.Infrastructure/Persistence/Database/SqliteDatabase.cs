@@ -17,8 +17,7 @@ public sealed class SqliteDatabase : IDisposable
     {
         ConnectionString = connectionString;
 
-        _keepAliveConnection =
-            new SqliteConnection(connectionString);
+        _keepAliveConnection = new SqliteConnection(connectionString);
 
         try
         {
