@@ -1,0 +1,86 @@
+<h2 mat-dialog-title>{{ data.item ? 'Editar item' : 'Novo item do cardápio' }}</h2>
+<mat-dialog-content>
+  <form id="menu-item-form" [formGroup]="form" (ngSubmit)="save()">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    @if (loading()) {
+      <p>Carregando opções da API…</p>
+    }
+    <div class="form-grid">
+      <mat-form-field>
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error>Informe o nome.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Item de estoque</mat-label>
+        <mat-select formControlName="inventoryId">
+          <mat-option [value]="null" disabled>Selecione um item cadastrado</mat-option>
+          @for (item of inventory(); track item.id) {
+            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Categoria</mat-label>
+        <mat-select formControlName="categoryId">
+          @for (category of categories(); track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>Selecione a categoria.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Tipo do item</mat-label>
+        <mat-select formControlName="type">
+          @for (type of types(); track type.value) {
+            <mat-option [value]="type.value">{{ type.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>Selecione o tipo.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Preço (R$)</mat-label>
+        <input matInput type="number" min="0" step="0.01" formControlName="price" />
+        <mat-error>Informe o preço.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Preparo (minutos)</mat-label>
+        <input matInput type="number" min="0" formControlName="preparationTimeMinutes" />
+      </mat-form-field>
+      <mat-form-field class="full">
+        <mat-label>Grupos de customização</mat-label>
+        <mat-select formControlName="customizationTypeIds" multiple>
+          @for (group of groups(); track group.id) {
+            <mat-option [value]="group.id">{{ group.description || group.code }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="full">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="description"></textarea>
+        <mat-error>A descrição é obrigatória.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Ingredientes (texto informativo)</mat-label>
+        <textarea matInput formControlName="ingredients"></textarea>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Informações nutricionais</mat-label>
+        <textarea matInput formControlName="nutritionalInformation"></textarea>
+      </mat-form-field>
+    </div>
+    <div class="actions">
+      <mat-checkbox formControlName="activeItem">Habilitado</mat-checkbox>
+      <mat-checkbox formControlName="isAvailable">Disponível</mat-checkbox>
+      <mat-checkbox formControlName="showOnMenuInitialPage">Exibir na página inicial</mat-checkbox>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" [disabled]="busy()">Cancelar</button>
+  <button mat-flat-button form="menu-item-form" type="submit" [disabled]="busy() || loading()">
+    Salvar item
+  </button>
+</mat-dialog-actions>

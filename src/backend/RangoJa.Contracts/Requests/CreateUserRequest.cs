@@ -4,6 +4,19 @@ namespace RangoJa.Contracts.Requests;
 
 public sealed class CreateUserRequest
 {
+    public List<CreateAddressRequest>? Addresses
+    {
+        get; set;
+    }
+    public List<CreatePhoneRequest>? Phones
+    {
+        get; set;
+    }
+    public List<string>? Roles
+    {
+        get; set;
+    }
+
     [Required, StringLength(200)]
     public string Name { get; set; } = string.Empty;
 
@@ -14,5 +27,8 @@ public sealed class CreateUserRequest
     public string Password { get; set; } = string.Empty;
 
     [StringLength(4000)]
-    public string? Description { get; set; }
+    public string? Description
+    {
+        get; set;
+    }
 }

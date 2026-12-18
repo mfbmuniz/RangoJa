@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class AntiFraudAnalysisRepository(RangoJaDbContext context) : Repository<AntiFraudAnalysis>(context), IAntiFraudAnalysisRepository;
+public sealed class AntiFraudAnalysisRepository(RangoJaDbContext context) : Repository<AntiFraudAnalysis>(context), IAntiFraudAnalysisRepository
+{
+}

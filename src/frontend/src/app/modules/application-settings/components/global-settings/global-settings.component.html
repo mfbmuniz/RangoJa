@@ -1,0 +1,36 @@
+<section class="page">
+  <p class="eyebrow">Plataforma</p>
+  <h1>Configurações globais</h1>
+  @if (busy()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button mat-button (click)="load()">Consultar novamente</button>
+  }
+  @if (loaded()) {
+    <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <mat-form-field>
+          <mat-label>Taxa de serviço (R$)</mat-label>
+          <input matInput type="number" min="0" step="0.01" formControlName="serviceTax" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Raio máximo de entrega (km)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0.001"
+            step="0.1"
+            formControlName="maxDeliveryRadius"
+          />
+        </mat-form-field>
+        <mat-form-field class="full">
+          <mat-label>Descrição</mat-label>
+          <textarea matInput formControlName="description"></textarea>
+        </mat-form-field>
+      </div>
+      <button mat-flat-button [disabled]="busy()">Salvar configurações</button>
+    </form>
+  }
+</section>

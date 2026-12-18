@@ -324,3 +324,17 @@ São permitidas consultas com `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `ORDER BY` 
 O resultado apresenta os registros encontrados, os nomes das colunas, a quantidade de registros retornados e o tempo de execução da consulta.
 
 > **Atenção:** este recurso destina-se exclusivamente ao ambiente local de desenvolvimento (`Development`), utilizando dados fictícios para fins acadêmicos. Comandos de alteração do banco são bloqueados pelo mecanismo de consulta, que não constitui um sandbox SQL completo. Por questões de segurança, essa funcionalidade não deve ser disponibilizada em ambientes de produção.
+
+## Frontend Angular
+
+A interface está em `src/frontend`. Inicie a API na porta 5000 e, em outro terminal:
+
+```powershell
+cd src/frontend
+npm ci
+npm start
+```
+
+Abra [http://localhost:4200](http://localhost:4200). O proxy encaminha `/api` para `http://localhost:5000`.
+
+As instruções completas, incluindo configuração local de JWT, estão no [README do frontend](src/frontend/README.md). Consulte o [relatório da implementação](FRONTEND_IMPLEMENTATION.md) para as telas, validações e dependências dos endpoints ainda não implementados. Enquanto `/api/users/me` retornar 501, os menus por perfil permanecerão indisponíveis.

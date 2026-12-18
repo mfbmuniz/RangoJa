@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class PaymentRepository(RangoJaDbContext context) : Repository<Payment>(context), IPaymentRepository;
+public sealed class PaymentRepository(RangoJaDbContext context) : Repository<Payment>(context), IPaymentRepository
+{
+}

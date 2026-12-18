@@ -7,8 +7,20 @@ public sealed class UpdateFreightChargeRequest
 {
     [Required, StringLength(200)]
     public string TaxName { get; set; } = string.Empty;
-    public decimal BaseValue { get; set; }
-    public decimal DeliveryRadius { get; set; }
-    public DeliveryType DeliveryType { get; set; }
-    public string? Description { get; set; }
+    public decimal BaseValue
+    {
+        get; set;
+    }
+    public decimal DeliveryRadius
+    {
+        get; set;
+    }
+    public DeliveryType DeliveryType
+    {
+        get; set;
+    }
+    public string? Description
+    {
+        get; set;
+    }
 }

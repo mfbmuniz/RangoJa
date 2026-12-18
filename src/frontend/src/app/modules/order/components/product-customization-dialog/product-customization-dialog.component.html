@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>{{ detail()?.product?.name || 'Personalizar produto' }}</h2>
+<mat-dialog-content>
+  @if (loading()) {
+    <p>Consultando a composição e as opções permitidas pela API…</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (detail()) {
+    <p>{{ detail()?.product?.description }}</p>
+    <p class="muted">
+      Preço do catálogo: {{ detail()?.product?.price | currency: 'BRL' }}. O valor final será
+      confirmado pela API.
+    </p>
+    <form id="customization-form" [formGroup]="form" (ngSubmit)="confirm()">
+      <mat-form-field>
+        <mat-label>Quantidade do produto</mat-label>
+        <input matInput type="number" min="1" formControlName="quantity" />
+      </mat-form-field>
+      <h3>Ingredientes originais</h3>
+      @for (ingredient of detail()?.recipe?.ingredients ?? []; track ingredient.id) {
+        <p>
+          <mat-checkbox
+            [checked]="!removed().includes(ingredient.ingredientItemId)"
+            (change)="toggleOriginal(ingredient.ingredientItemId, $event.checked)"
+          >
+            Manter ingrediente #{{ ingredient.ingredientItemId }} · quantidade
+            {{ ingredient.quantity }}
+          </mat-checkbox>
+        </p>
+      }
+      <p class="muted">As alterações são solicitadas à API e serão validadas por ela.</p>
+      <h3>Adicionar ingredientes</h3>
+      <div formArrayName="extras">
+        @for (extra of extras(); track extra.restaurantMenuItemId; let i = $index) {
+          <div class="extra-row" [formGroupName]="i">
+            <mat-checkbox formControlName="selected">
+              {{ extra.name }} · {{ extra.price | currency: 'BRL' }}
+            </mat-checkbox>
+            <mat-form-field>
+              <mat-label>Quantidade adicional</mat-label>
+              <input matInput type="number" min="0.001" step="0.001" formControlName="quantity" />
+            </mat-form-field>
+          </div>
+        }
+      </div>
+      @if (!extras().length) {
+        <p class="muted">A API não retornou opções adicionais.</p>
+      }
+      <mat-form-field>
+        <mat-label>Observações</mat-label>
+        <textarea matInput formControlName="observations"></textarea>
+      </mat-form-field>
+    </form>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="null">Cancelar</button>
+  <button
+    mat-flat-button
+    form="customization-form"
+    type="submit"
+    [disabled]="loading() || !detail()"
+  >
+    Confirmar seleção
+  </button>
+</mat-dialog-actions>

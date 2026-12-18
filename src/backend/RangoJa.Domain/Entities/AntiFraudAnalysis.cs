@@ -5,7 +5,16 @@ namespace RangoJa.Domain.Entities;
 
 public partial class AntiFraudAnalysis : BaseEntity
 {
-    public AntiFraudResult Result { get; set; }
-    public decimal Score { get; set; }
-    public string? Observations { get; set; }
+    public AntiFraudResult Result
+    {
+        get; set;
+    }
+    public decimal Score
+    {
+        get; set;
+    }
+    public string? Observations
+    {
+        get; set;
+    }
 }

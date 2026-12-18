@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class UserPhoneRepository(RangoJaDbContext context) : Repository<UserPhone>(context), IUserPhoneRepository;
+public sealed class UserPhoneRepository(RangoJaDbContext context) : Repository<UserPhone>(context), IUserPhoneRepository
+{
+}

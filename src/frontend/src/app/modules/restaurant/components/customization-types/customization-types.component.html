@@ -1,0 +1,36 @@
+<section class="page">
+  <p class="eyebrow">Composição de produtos</p>
+  <h1>Grupos de customização</h1>
+  <p class="notice">
+    Os grupos são globais. A API ainda não oferece rotas para criar, editar ou remover esses
+    cadastros. A consulta e a seleção de grupos existentes são utilizadas nos itens do cardápio.
+  </p>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button mat-button (click)="load()">Consultar novamente</button>
+  }
+  <div class="panel table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Descrição</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (type of types(); track type.id) {
+          <tr>
+            <td>{{ type.code }}</td>
+            <td>{{ type.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (!loading() && !error() && !types().length) {
+      <p class="empty">Nenhum grupo cadastrado.</p>
+    }
+  </div>
+</section>

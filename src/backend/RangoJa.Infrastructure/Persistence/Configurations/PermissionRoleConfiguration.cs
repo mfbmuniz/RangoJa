@@ -12,8 +12,12 @@ public sealed class PermissionRoleConfiguration : IEntityTypeConfiguration<Permi
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         builder.HasQueryFilter(x => x.DeletedAt == null);
-        builder.HasOne(x => x.Role).WithMany(x => x.PermissionRoles).HasForeignKey(x => x.RoleId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne(x => x.Permission).WithMany(x => x.PermissionRoles).HasForeignKey(x => x.PermissionId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasIndex(x => new { x.RoleId, x.PermissionId }).IsUnique().HasFilter("\"DeletedAt\" IS NULL");
+        builder.HasOne(x => x.Role).WithMany(x => x.PermissionRoles).HasForeignKey(x => x.RoleId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Permission).WithMany(x => x.PermissionRoles)
+            .HasForeignKey(x => x.PermissionId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(x => new { x.RoleId, x.PermissionId }).IsUnique()
+            .HasFilter("\"DeletedAt\" IS NULL");
     }
 }

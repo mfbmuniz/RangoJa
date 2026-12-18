@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>{{ data.item ? 'Editar estoque' : 'Novo item de estoque' }}</h2>
+<mat-dialog-content>
+  <form id="inventory-form" [formGroup]="form" (ngSubmit)="save()">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <mat-form-field>
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error>Informe o nome.</mat-error>
+    </mat-form-field>
+    <div class="form-grid">
+      <mat-form-field>
+        <mat-label>Quantidade física</mat-label>
+        <input matInput type="number" formControlName="currentQuantity" min="0" />
+        <mat-error>Informe quantidade válida.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Quantidade mínima</mat-label>
+        <input matInput type="number" formControlName="minimumQuantity" min="0" />
+      </mat-form-field>
+    </div>
+    <mat-form-field>
+      <mat-label>Unidade de medida</mat-label>
+      <mat-select formControlName="measurementUnit">
+        @for (unit of units(); track unit.value) {
+          <mat-option [value]="unit.value">{{ unit.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>Selecione uma unidade.</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+    @if (data.item) {
+      <p class="muted">
+        Quantidade reservada: {{ data.item.reservedQuantity }}. As reservas são controladas pela
+        API.
+      </p>
+    }
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" [disabled]="busy()">Cancelar</button>
+  <button mat-flat-button form="inventory-form" type="submit" [disabled]="busy()">Salvar</button>
+</mat-dialog-actions>

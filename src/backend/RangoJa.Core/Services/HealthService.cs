@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using RangoJa.Contracts.Requests;
@@ -12,7 +12,6 @@ namespace RangoJa.Core.Services;
 public class HealthService : IHealthService
 {
     private readonly IHealthRepository _repository;
-
     public HealthService(IHealthRepository repository)
     {
         _repository = repository;
@@ -22,14 +21,11 @@ public class HealthService : IHealthService
     {
         var entity = new HealthTest
         {
-            Mensagem = request.Mensagem
-                .Trim()
-                .ToUpperInvariant()
+            Mensagem = request.Mensagem.Trim().ToUpperInvariant()
         };
-
         var result = _repository.Insert(entity);
-
         return new HealthTestResponse
+
         {
             Id = result.Id,
             Mensagem = result.Mensagem

@@ -1,0 +1,31 @@
+.welcome {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7eee5;
+  border-color: #eddfd0;
+  padding: 38px;
+}
+.welcome-mark {
+  font-size: 90px;
+  font-weight: 900;
+  color: #d8c3ae;
+}
+.welcome-mark span {
+  color: #c77760;
+}
+.welcome h2 {
+  font-size: 1.8rem;
+}
+.cards {
+  margin-top: 24px;
+}
+@media (max-width: 600px) {
+  .welcome-mark {
+    display: none;
+  }
+  .welcome {
+    padding: 24px;
+  }
+}

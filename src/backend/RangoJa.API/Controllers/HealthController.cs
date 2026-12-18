@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,13 +8,11 @@ using RangoJa.Core.Interfaces.Services;
 
 namespace RangoJa.API.Controllers;
 
-
 [ApiController]
 [Route("api/health")]
 public class HealthController : ControllerBase
 {
     private readonly IHealthService _healthService;
-
     public HealthController(IHealthService healthService)
     {
         _healthService = healthService;
@@ -34,7 +32,6 @@ public class HealthController : ControllerBase
     public ActionResult<HealthTestResponse> Insert([FromBody] HealthTestRequest request)
     {
         var result = _healthService.Insert(request);
-
         return Ok(result);
     }
 
@@ -42,7 +39,6 @@ public class HealthController : ControllerBase
     public ActionResult<IEnumerable<HealthTestResponse>> GetDatabase()
     {
         var result = _healthService.GetAll();
-
         return Ok(result);
     }
 }

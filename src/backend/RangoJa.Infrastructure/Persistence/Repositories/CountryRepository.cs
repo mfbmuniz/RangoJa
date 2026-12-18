@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class CountryRepository(RangoJaDbContext context) : Repository<Country>(context), ICountryRepository;
+public sealed class CountryRepository(RangoJaDbContext context) : Repository<Country>(context), ICountryRepository
+{
+}

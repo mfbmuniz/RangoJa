@@ -8,4 +8,5 @@ public enum MenuItemType
     CommonDrink = 4,
     StandardItem = 5,
     SpecialItem = 6,
+    Ingredient = 7
 }

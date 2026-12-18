@@ -12,7 +12,8 @@ public sealed class CityConfiguration : IEntityTypeConfiguration<City>
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         builder.HasQueryFilter(x => x.DeletedAt == null);
-        builder.HasOne(x => x.State).WithMany(x => x.Cities).HasForeignKey(x => x.StateId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.State).WithMany(x => x.Cities).HasForeignKey(x => x.StateId)
+            .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.IBGE).IsUnique();
     }
 }

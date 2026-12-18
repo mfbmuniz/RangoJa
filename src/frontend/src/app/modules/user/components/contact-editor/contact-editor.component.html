@@ -1,0 +1,97 @@
+<section aria-label="Endereços e telefones">
+  <h3>Endereços {{ required ? '(ao menos um)' : '(opcional)' }}</h3>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  <div [formGroup]="form">
+    <div formArrayName="addresses">
+      @for (address of form.controls.addresses.controls; track address; let i = $index) {
+        <fieldset [formGroupName]="i">
+          <legend>Endereço {{ i + 1 }}</legend>
+          <div class="form-grid">
+            <mat-form-field>
+              <mat-label>País</mat-label>
+              <mat-select
+                formControlName="countryId"
+                (selectionChange)="loadStates(i, $event.value)"
+              >
+                @for (country of countries(); track country.id) {
+                  <mat-option [value]="country.id">{{ country.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Estado</mat-label>
+              <mat-select formControlName="stateId" (selectionChange)="loadCities(i, $event.value)">
+                @for (state of states()[i] ?? []; track state.id) {
+                  <mat-option [value]="state.id">{{ state.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Cidade</mat-label>
+              <mat-select formControlName="cityId">
+                @if (!cities()[i]?.length && address.controls.cityId.value > 0) {
+                  <mat-option [value]="address.controls.cityId.value">
+                    Cidade cadastrada · #{{ address.controls.cityId.value }}
+                  </mat-option>
+                }
+                @for (city of cities()[i] ?? []; track city.id) {
+                  <mat-option [value]="city.id">{{ city.name }}</mat-option>
+                }
+              </mat-select>
+              <mat-error>Selecione uma cidade.</mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>CEP</mat-label>
+              <input matInput formControlName="postalCode" autocomplete="postal-code" />
+              <mat-error>Informe o CEP.</mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Rua</mat-label>
+              <input matInput formControlName="street" autocomplete="street-address" />
+              <mat-error>Informe a rua.</mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Número</mat-label>
+              <input matInput formControlName="number" />
+              <mat-error>Informe o número.</mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Bairro</mat-label>
+              <input matInput formControlName="neighborhood" />
+              <mat-error>Informe o bairro.</mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Complemento</mat-label>
+              <input matInput formControlName="additionalInfo" />
+            </mat-form-field>
+          </div>
+          <button mat-button type="button" (click)="removeAddress(i)">Remover este endereço</button>
+        </fieldset>
+      }
+    </div>
+    <button mat-stroked-button type="button" (click)="addAddress()">Adicionar endereço</button>
+    <h3>Telefones {{ required ? '(ao menos um)' : '(opcional)' }}</h3>
+    <div formArrayName="phones">
+      @for (phone of form.controls.phones.controls; track phone; let i = $index) {
+        <div class="phone-row" [formGroupName]="i">
+          <mat-form-field>
+            <mat-label>Telefone com DDD</mat-label>
+            <input matInput formControlName="number" type="tel" autocomplete="tel" />
+            <mat-error>Informe o telefone.</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="type">
+              <mat-option [value]="1">Celular</mat-option>
+              <mat-option [value]="2">Fixo</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <button mat-button type="button" (click)="removePhone(i)">Remover</button>
+        </div>
+      }
+    </div>
+    <button mat-stroked-button type="button" (click)="addPhone()">Adicionar telefone</button>
+  </div>
+</section>

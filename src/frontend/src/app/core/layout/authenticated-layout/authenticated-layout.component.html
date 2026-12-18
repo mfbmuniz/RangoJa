@@ -1,0 +1,48 @@
+<div class="app-shell">
+  <aside class="sidebar" [class.open]="menuOpen()">
+    <a routerLink="/app" class="brand">
+      Rango
+      <span>Já</span>
+    </a>
+    <p class="sidebar-label">SEU ESPAÇO</p>
+    <nav aria-label="Menu principal">
+      @for (item of navigation(); track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="menuOpen.set(false)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+    <div class="sidebar-footer">
+      Feito para quem gosta
+      <br />
+      de servir bem.
+    </div>
+  </aside>
+  @if (menuOpen()) {
+    <button class="scrim" aria-label="Fechar menu" (click)="menuOpen.set(false)"></button>
+  }
+  <div class="main-area">
+    <header>
+      <button
+        mat-button
+        class="mobile-menu"
+        (click)="menuOpen.set(!menuOpen())"
+        aria-label="Abrir menu"
+      >
+        ☰
+      </button>
+      <span class="muted">Pedidos & gestão local</span>
+      <div class="account">
+        <span>{{ session.principal()?.profile?.name ?? 'Perfil em preparação' }}</span>
+        <button mat-button (click)="session.logout()">Sair</button>
+      </div>
+    </header>
+    <main id="main-content"><router-outlet /></main>
+    <footer>RangoJá · Uma experiência local.</footer>
+  </div>
+</div>

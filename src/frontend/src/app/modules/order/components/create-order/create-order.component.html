@@ -1,0 +1,174 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Seu próximo pedido</p>
+      <h1>
+        {{
+          stage() === 'selection'
+            ? 'Onde vamos pedir?'
+            : stage() === 'catalog'
+              ? 'Escolha seus favoritos.'
+              : 'Confira seu pedido.'
+        }}
+      </h1>
+    </div>
+    <span class="badge">{{ itemCount() }} item(ns) no carrinho</span>
+  </div>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (stage() === 'selection') {
+    @if (operational) {
+      <form class="panel" [formGroup]="form">
+        <mat-form-field>
+          <mat-label>Canal operacional</mat-label>
+          <mat-select formControlName="salesChannelId">
+            @for (channel of channels(); track channel.id) {
+              <mat-option [value]="channel.id">{{ channel.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <p class="muted">Escolha como este pedido será atendido.</p>
+      </form>
+    }
+    <div class="cards">
+      @for (item of restaurants(); track item.id) {
+        <article class="card">
+          <p class="eyebrow">Restaurante local</p>
+          <h2>{{ item.name }}</h2>
+          <p class="muted">{{ item.description }}</p>
+          <button mat-flat-button (click)="choose(item)">Ver produtos</button>
+        </article>
+      }
+    </div>
+    @if (!loading() && !error() && !restaurants().length) {
+      <p class="empty">A API não retornou restaurantes disponíveis.</p>
+    }
+    <button mat-button (click)="loadRestaurants()">Atualizar opções</button>
+  }
+  @if (stage() === 'catalog') {
+    <div class="actions">
+      <button mat-button (click)="stage.set('selection')">Trocar restaurante</button>
+      <h2>{{ restaurant()?.name }}</h2>
+    </div>
+    <form class="actions" [formGroup]="form" (ngSubmit)="loadProducts()">
+      <mat-form-field>
+        <mat-label>Pesquisar produto</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+      <button mat-stroked-button [disabled]="loading()">Pesquisar</button>
+    </form>
+    <div class="order-columns">
+      <div class="cards">
+        @for (product of products(); track product.id) {
+          <article class="card">
+            <span class="eyebrow">{{ product.preparationTimeMinutes }} min de preparo</span>
+            <h2>{{ product.name }}</h2>
+            <p class="muted">{{ product.description }}</p>
+            <strong>{{ product.price | currency: 'BRL' }}</strong>
+            <div class="actions">
+              <button mat-flat-button (click)="customize(product.id)">Personalizar</button>
+            </div>
+          </article>
+        }
+      </div>
+      <aside class="panel cart">
+        <h2>Seu carrinho</h2>
+        @for (line of cart.lines(); track line.key) {
+          <article>
+            <h3>{{ line.request.quantity }} × {{ line.name }}</h3>
+            <p class="muted">
+              {{ line.request.additionalIngredients.length }} adicional(is) ·
+              {{ line.request.removedIngredientIds.length }} remoção(ões)
+            </p>
+            <button mat-button (click)="customize(line.request.restaurantMenuItemId, line)">
+              Editar
+            </button>
+            <button mat-button (click)="removeLine(line.key)">Remover</button>
+          </article>
+        }
+        @if (!cart.lines().length) {
+          <p class="muted">Escolha um produto para começar.</p>
+        }
+        <button mat-flat-button (click)="review()" [disabled]="!cart.lines().length">
+          Revisar pedido
+        </button>
+      </aside>
+    </div>
+  }
+  @if (stage() === 'review') {
+    <div class="panel">
+      <h2>{{ restaurant()?.name }}</h2>
+      @for (line of cart.lines(); track line.key) {
+        <p>
+          <strong>{{ line.request.quantity }} × {{ line.name }}</strong>
+          · {{ line.request.additionalIngredients.length }} adicional(is)
+        </p>
+      }
+      <form [formGroup]="form">
+        <mat-form-field>
+          <mat-label>Observações</mat-label>
+          <textarea matInput formControlName="observations"></textarea>
+        </mat-form-field>
+        @if (operational) {
+          <div class="form-grid">
+            <mat-form-field>
+              <mat-label>Provedor de pagamento</mat-label>
+              <mat-select formControlName="paymentProviderId">
+                @for (provider of providers(); track provider.id) {
+                  <mat-option [value]="provider.id">{{ provider.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>ID do cliente, quando necessário</mat-label>
+              <input matInput type="number" min="1" formControlName="customerId" />
+            </mat-form-field>
+          </div>
+          <p class="notice">Pagamento em dinheiro ainda não está disponível nesta versão.</p>
+        }
+      </form>
+      @if (estimate(); as values) {
+        <dl>
+          <dt>Subtotal</dt>
+          <dd>{{ values.subtotal | currency: 'BRL' }}</dd>
+          <dt>Taxa de serviço</dt>
+          <dd>{{ values.serviceTax | currency: 'BRL' }}</dd>
+          <dt>Atendimento</dt>
+          <dd>{{ values.serviceAttendanceFee | currency: 'BRL' }}</dd>
+          <dt>Frete</dt>
+          <dd>{{ values.freightValue | currency: 'BRL' }}</dd>
+          <dt>Desconto</dt>
+          <dd>{{ values.discountValue | currency: 'BRL' }}</dd>
+          <dt>Total estimado</dt>
+          <dd>
+            <strong>{{ values.totalPrice | currency: 'BRL' }}</strong>
+          </dd>
+        </dl>
+      } @else {
+        <p class="notice">
+          Não foi possível obter o valor estimado. Atualize a estimativa para continuar.
+        </p>
+      }
+      <p class="muted">A seleção de endereço e frete ainda não está disponível nesta versão.</p>
+      <div class="actions">
+        <button mat-stroked-button (click)="stage.set('catalog')" [disabled]="submitting()">
+          Voltar ao carrinho
+        </button>
+        <button mat-stroked-button (click)="quote()" [disabled]="loading()">
+          Atualizar estimativa
+        </button>
+        <button
+          mat-flat-button
+          (click)="submit()"
+          [disabled]="submitting() || loading() || !estimate()"
+        >
+          Enviar pedido
+        </button>
+      </div>
+    </div>
+  }
+</section>

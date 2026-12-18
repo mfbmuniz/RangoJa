@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class CityRepository(RangoJaDbContext context) : Repository<City>(context), ICityRepository;
+public sealed class CityRepository(RangoJaDbContext context) : Repository<City>(context), ICityRepository
+{
+}

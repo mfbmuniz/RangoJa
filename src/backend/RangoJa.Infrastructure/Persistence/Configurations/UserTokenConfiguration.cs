@@ -12,7 +12,8 @@ public sealed class UserTokenConfiguration : IEntityTypeConfiguration<UserToken>
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         builder.HasQueryFilter(x => x.DeletedAt == null);
-        builder.HasOne(x => x.User).WithMany(x => x.Tokens).HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.User).WithMany(x => x.Tokens).HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.TokenHash).IsUnique();
     }
 }

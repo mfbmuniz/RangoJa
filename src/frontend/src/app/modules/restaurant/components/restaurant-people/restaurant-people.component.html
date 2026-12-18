@@ -1,0 +1,108 @@
+<section class="page">
+  <p class="eyebrow">Pessoas do restaurante</p>
+  <h1>{{ owners ? 'Proprietários' : 'Funcionários' }}</h1>
+  <app-restaurant-selector (selected)="select($event)" />
+  @if (busy()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (restaurant()) {
+    <div class="panel">
+      <h2>Vínculos atuais</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Usuário</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (link of links(); track link.id) {
+            <tr>
+              <td>Cadastro #{{ link.userId }}</td>
+              <td><button mat-button (click)="details(link.userId)">Consultar dados</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p class="muted">
+        A remoção de vínculos ainda não tem endpoint. Nenhuma exclusão de usuário será usada para
+        substituí-la.
+      </p>
+    </div>
+    <section class="panel">
+      <h2>Vincular usuário existente</h2>
+      <form [formGroup]="search" (ngSubmit)="find()">
+        <div class="actions">
+          <mat-form-field>
+            <mat-label>Pesquisar por nome</mat-label>
+            <input matInput formControlName="name" />
+          </mat-form-field>
+          <button mat-stroked-button [disabled]="busy()">Pesquisar</button>
+        </div>
+        <mat-form-field>
+          <mat-label>Usuário retornado pela API</mat-label>
+          <mat-select formControlName="userId">
+            @for (user of candidates(); track user.id) {
+              <mat-option [value]="user.id">{{ user.name }} · {{ user.email }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button
+          mat-flat-button
+          type="button"
+          (click)="assign()"
+          [disabled]="busy() || search.controls.userId.invalid"
+        >
+          Vincular ao restaurante
+        </button>
+      </form>
+      <p class="muted">
+        A busca por documento não está disponível no modelo atual. A API de pesquisa por nome está
+        restrita a ADMIN; o acesso contextual de proprietários depende do backend.
+      </p>
+    </section>
+    @if (owners && selectedUser()) {
+      <section class="panel">
+        <h2>{{ selectedUser()?.name }}</h2>
+        <p>{{ selectedUser()?.email }}</p>
+      </section>
+    }
+    @if (!owners) {
+      <form class="panel" [formGroup]="person" (ngSubmit)="savePerson()">
+        <div class="page-header">
+          <h2>{{ selectedUser() ? 'Editar funcionário' : 'Cadastrar novo funcionário' }}</h2>
+          <button mat-button type="button" (click)="newPerson()">Novo cadastro</button>
+        </div>
+        <div class="form-grid">
+          <mat-form-field>
+            <mat-label>Nome</mat-label>
+            <input matInput formControlName="name" />
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>E-mail</mat-label>
+            <input matInput type="email" formControlName="email" />
+          </mat-form-field>
+          @if (!selectedUser()) {
+            <mat-form-field>
+              <mat-label>Senha inicial</mat-label>
+              <input
+                matInput
+                type="password"
+                formControlName="password"
+                autocomplete="new-password"
+              />
+            </mat-form-field>
+          }
+        </div>
+        <button mat-flat-button [disabled]="busy()">Salvar funcionário</button>
+        <p class="muted">
+          Endereços e telefones não são substituídos por este formulário. O contrato de detalhe
+          atual não fornece esses dados do funcionário.
+        </p>
+      </form>
+    }
+  }
+</section>

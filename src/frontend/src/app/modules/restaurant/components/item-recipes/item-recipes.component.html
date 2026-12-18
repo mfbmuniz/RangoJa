@@ -1,0 +1,74 @@
+<section class="page">
+  <p class="eyebrow">Composição original</p>
+  <h1>Receitas</h1>
+  <app-restaurant-selector (selected)="select($event)" />
+  @if (busy()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (restaurant()) {
+    <mat-form-field>
+      <mat-label>Produto disponibilizado pela API</mat-label>
+      <mat-select (selectionChange)="selectProduct($event.value)">
+        @for (item of products(); track item.id) {
+          <mat-option [value]="item.id">{{ item.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+  @if (loaded()) {
+    <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+      <h2>{{ product()?.name }}</h2>
+      <p class="muted">As quantidades usam a unidade de estoque definida no backend.</p>
+      @if (hasRecipe() || canCreate()) {
+        <div formArrayName="ingredients">
+          @for (
+            ingredient of form.controls.ingredients.controls;
+            track ingredient;
+            let i = $index
+          ) {
+            <div class="form-grid" [formGroupName]="i">
+              <mat-form-field>
+                <mat-label>Ingrediente</mat-label>
+                <mat-select formControlName="ingredientItemId">
+                  @for (option of ingredients(); track option.id) {
+                    <mat-option [value]="option.id">{{ option.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <div class="actions">
+                <mat-form-field>
+                  <mat-label>Quantidade</mat-label>
+                  <input
+                    matInput
+                    type="number"
+                    step="0.001"
+                    min="0.001"
+                    formControlName="quantity"
+                  />
+                </mat-form-field>
+                <button mat-button type="button" (click)="remove(i)">Retirar linha</button>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="actions">
+          <button mat-stroked-button type="button" (click)="add()">Adicionar ingrediente</button>
+          <button mat-flat-button [disabled]="busy() || !form.controls.ingredients.length">
+            Salvar composição
+          </button>
+          @if (hasRecipe() && canCreate()) {
+            <button mat-button type="button" (click)="delete()">Remover receita</button>
+          }
+        </div>
+      } @else {
+        <p class="notice">
+          Este produto ainda não tem receita. A criação está disponível apenas aos perfis
+          autorizados.
+        </p>
+      }
+    </form>
+  }
+</section>

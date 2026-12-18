@@ -1,0 +1,63 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Detalhes do pedido</p>
+      <h1>{{ detail()?.order?.orderUniqueIdentifier || 'Pedido #' + orderId }}</h1>
+    </div>
+    <button mat-stroked-button (click)="load()" [disabled]="loading()">Atualizar</button>
+  </div>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (detail(); as data) {
+    <section class="panel">
+      <p>Restaurante #{{ data.order.restaurantId }} · {{ data.order.orderDate | date: 'short' }}</p>
+      <p>
+        Status do pedido #{{ data.order.orderStatusId }} · Canal #{{ data.order.salesChannelId }}
+      </p>
+      <h2>Produtos e composição</h2>
+      @for (line of data.items; track line.item.id) {
+        <article>
+          <h3>{{ line.item.quantity }} × Produto #{{ line.item.restaurantMenuItemId }}</h3>
+          <p>{{ line.item.subtotal | currency: 'BRL' }}</p>
+          <p>{{ line.item.observations }}</p>
+          @for (component of line.components; track component.id) {
+            <p class="muted">
+              Componente #{{ component.restaurantMenuItemId }} · {{ component.quantity }} ·
+              {{ component.subtotal | currency: 'BRL' }}
+            </p>
+          }
+        </article>
+      }
+      <h2>Total: {{ data.order.totalPrice | currency: 'BRL' }}</h2>
+      @if (data.payment) {
+        <p>
+          Pagamento #{{ data.payment.id }} · status {{ data.payment.status }} ·
+          {{ data.payment.value | currency: 'BRL' }}
+        </p>
+      }
+      @if (data.delivery) {
+        <p>Entrega #{{ data.delivery.id }} · status {{ data.delivery.deliveryStatus }}</p>
+      }
+      <a mat-stroked-button [routerLink]="['/app/orders', orderId, 'payment']">
+        Consultar opções de pagamento
+      </a>
+    </section>
+    <section class="panel">
+      <h2>Ações informadas pela API</h2>
+      @if (actionError()) {
+        <p class="notice">{{ actionError() }}</p>
+      }
+      @for (action of actions(); track action) {
+        <p class="badge">{{ action }}</p>
+      }
+      <p class="muted">
+        A execução de cancelamento e outras transições depende de rotas e nomes de ações ainda não
+        definidos. Nenhum status é alterado pelo navegador.
+      </p>
+    </section>
+  }
+</section>

@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class StateRepository(RangoJaDbContext context) : Repository<State>(context), IStateRepository;
+public sealed class StateRepository(RangoJaDbContext context) : Repository<State>(context), IStateRepository
+{
+}

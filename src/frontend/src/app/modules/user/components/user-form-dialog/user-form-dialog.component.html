@@ -1,0 +1,72 @@
+<h2 mat-dialog-title>{{ user ? 'Editar usuário' : 'Novo usuário' }}</h2>
+<mat-dialog-content>
+  <form id="user-form" [formGroup]="form" (ngSubmit)="save()">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <div class="form-grid">
+      <mat-form-field>
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error>Informe o nome.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" />
+        <mat-error>Informe um e-mail válido.</mat-error>
+      </mat-form-field>
+      @if (!user) {
+        <mat-form-field>
+          <mat-label>Senha inicial</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password" />
+          <mat-error>Informe uma senha.</mat-error>
+        </mat-form-field>
+      } @else {
+        <mat-form-field>
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="userStatus">
+            <mat-option [value]="1">Ativo</mat-option>
+            <mat-option [value]="2">Inativo</mat-option>
+            <mat-option [value]="3">Bloqueado</mat-option>
+          </mat-select>
+        </mat-form-field>
+      }
+      <mat-form-field>
+        <mat-label>{{ user ? 'Role para atribuir' : 'Roles adicionais' }}</mat-label>
+        <mat-select formControlName="roles" multiple>
+          @for (role of roles(); track role.id) {
+            <mat-option [value]="role.name">{{ role.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="full">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="description"></textarea>
+      </mat-form-field>
+    </div>
+    @if (roleError()) {
+      <p class="notice">
+        A lista de roles não está disponível. O cadastro padrão continua usando CLIENT.
+        {{ roleError() }}
+      </p>
+    }
+    @if (user) {
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="assignRole()"
+        [disabled]="busy() || form.controls.roles.value.length !== 1"
+      >
+        Atribuir a role selecionada
+      </button>
+      <p class="muted">
+        Essa operação é separada da edição cadastral e não remove roles existentes.
+      </p>
+    }
+    <app-contact-editor [value]="contacts()" (valueChange)="contacts.set($event)" />
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" [disabled]="busy()">Cancelar</button>
+  <button mat-flat-button form="user-form" type="submit" [disabled]="busy()">Salvar usuário</button>
+</mat-dialog-actions>

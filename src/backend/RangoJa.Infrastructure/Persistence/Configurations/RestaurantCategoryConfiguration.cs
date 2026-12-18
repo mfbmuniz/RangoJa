@@ -12,8 +12,13 @@ public sealed class RestaurantCategoryConfiguration : IEntityTypeConfiguration<R
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         builder.HasQueryFilter(x => x.DeletedAt == null);
-        builder.HasOne(x => x.Restaurant).WithMany(x => x.RestaurantCategories).HasForeignKey(x => x.RestaurantId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne(x => x.Category).WithMany(x => x.RestaurantCategories).HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasIndex(x => new { x.RestaurantId, x.CategoryId }).IsUnique().HasFilter("\"DeletedAt\" IS NULL");
+        builder.HasOne(x => x.Restaurant).WithMany(x => x.RestaurantCategories)
+            .HasForeignKey(x => x.RestaurantId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Category).WithMany(x => x.RestaurantCategories)
+            .HasForeignKey(x => x.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(x => new { x.RestaurantId, x.CategoryId }).IsUnique()
+            .HasFilter("\"DeletedAt\" IS NULL");
     }
 }

@@ -12,7 +12,9 @@ public sealed class RestaurantMenuConfiguration : IEntityTypeConfiguration<Resta
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         builder.HasQueryFilter(x => x.DeletedAt == null);
-        builder.HasOne(x => x.Restaurant).WithMany(x => x.Menus).HasForeignKey(x => x.RestaurantId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasIndex(x => x.RestaurantId).IsUnique().HasFilter("\"DeletedAt\" IS NULL AND \"MenuStatus\" = 1");
+        builder.HasOne(x => x.Restaurant).WithMany(x => x.Menus).HasForeignKey(x => x.RestaurantId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(x => x.RestaurantId).IsUnique()
+            .HasFilter("\"DeletedAt\" IS NULL AND \"MenuStatus\" = 1");
     }
 }

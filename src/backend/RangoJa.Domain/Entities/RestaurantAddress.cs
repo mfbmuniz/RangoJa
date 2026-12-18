@@ -5,6 +5,12 @@ namespace RangoJa.Domain.Entities;
 
 public partial class RestaurantAddress : BaseEntity
 {
-    public long RestaurantId { get; set; }
-    public long AddressId { get; set; }
+    public long RestaurantId
+    {
+        get; set;
+    }
+    public long AddressId
+    {
+        get; set;
+    }
 }

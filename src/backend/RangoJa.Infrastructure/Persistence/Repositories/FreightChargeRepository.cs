@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class FreightChargeRepository(RangoJaDbContext context) : Repository<FreightCharge>(context), IFreightChargeRepository;
+public sealed class FreightChargeRepository(RangoJaDbContext context) : Repository<FreightCharge>(context), IFreightChargeRepository
+{
+}

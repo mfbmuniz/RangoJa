@@ -7,6 +7,12 @@ public sealed class UpdatePhoneRequest
 {
     [Required, StringLength(200)]
     public string Number { get; set; } = string.Empty;
-    public PhoneType Type { get; set; }
-    public string? Description { get; set; }
+    public PhoneType Type
+    {
+        get; set;
+    }
+    public string? Description
+    {
+        get; set;
+    }
 }

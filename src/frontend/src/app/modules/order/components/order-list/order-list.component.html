@@ -1,0 +1,95 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Acompanhe de perto</p>
+      <h1>{{ forRestaurant ? 'Pedidos do restaurante' : 'Meus pedidos' }}</h1>
+      <p class="muted">
+        {{ history() ? 'Histórico de pedidos' : 'Pedidos em andamento conforme a API' }}
+      </p>
+    </div>
+    <button mat-stroked-button (click)="toggleHistory()">
+      {{ history() ? 'Ver em andamento' : 'Consultar histórico' }}
+    </button>
+  </div>
+  @if (forRestaurant) {
+    <app-restaurant-selector (selected)="select($event)" />
+  }
+  <form class="panel form-grid" [formGroup]="form" (ngSubmit)="page = 0; load()">
+    <mat-form-field>
+      <mat-label>Data inicial</mat-label>
+      <input matInput type="date" formControlName="startDate" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Data final</mat-label>
+      <input matInput type="date" formControlName="endDate" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Identificador do pedido</mat-label>
+      <input matInput formControlName="orderUniqueIdentifier" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Canal</mat-label>
+      <mat-select formControlName="salesChannelId">
+        <mat-option [value]="0">Todos</mat-option>
+        @for (channel of channels(); track channel.id) {
+          <mat-option [value]="channel.id">{{ channel.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    @if (statuses().length) {
+      <mat-form-field>
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="orderStatusId">
+          <mat-option [value]="0">Todos</mat-option>
+          @for (status of statuses(); track status.id) {
+            <mat-option [value]="status.id">{{ status.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+    <div class="actions"><button mat-flat-button [disabled]="loading()">Filtrar</button></div>
+  </form>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  <div class="panel table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Data</th>
+          <th>Restaurante</th>
+          <th>Status</th>
+          <th>Valor</th>
+          <th>Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.id) {
+          <tr>
+            <td>{{ order.orderUniqueIdentifier }}</td>
+            <td>{{ order.orderDate | date: 'short' }}</td>
+            <td>Restaurante #{{ order.restaurantId }}</td>
+            <td>Status #{{ order.orderStatusId }}</td>
+            <td>{{ order.totalPrice | currency: 'BRL' }}</td>
+            <td><a mat-button [routerLink]="['/app/orders', order.id]">Abrir</a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (!loading() && !error() && !orders().length) {
+      <p class="empty">Nenhum pedido para os filtros selecionados.</p>
+    }
+    <mat-paginator
+      [length]="total()"
+      [pageIndex]="page"
+      [pageSize]="size"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="paginate($event)"
+      aria-label="Paginação dos pedidos"
+    />
+  </div>
+</section>

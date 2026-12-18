@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class GlobalConfigurationRepository(RangoJaDbContext context) : Repository<GlobalConfiguration>(context), IGlobalConfigurationRepository;
+public sealed class GlobalConfigurationRepository(RangoJaDbContext context) : Repository<GlobalConfiguration>(context), IGlobalConfigurationRepository
+{
+}

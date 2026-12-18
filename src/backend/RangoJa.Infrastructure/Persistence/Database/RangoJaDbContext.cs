@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +13,7 @@ public class RangoJaDbContext : DbContext
     {
     }
 
-    public DbSet<HealthTest> HealthTests=> Set<HealthTest>();
-
+    public DbSet<HealthTest> HealthTests => Set<HealthTest>();
     public DbSet<GlobalConfiguration> GlobalConfigurations => Set<GlobalConfiguration>();
     public DbSet<Permission> Permissions => Set<Permission>();
     public DbSet<Role> Roles => Set<Role>();
@@ -41,6 +40,8 @@ public class RangoJaDbContext : DbContext
     public DbSet<RestaurantInventory> RestaurantInventory => Set<RestaurantInventory>();
     public DbSet<RestaurantMenuItem> RestaurantMenuItems => Set<RestaurantMenuItem>();
     public DbSet<RecipeItem> RecipeItems => Set<RecipeItem>();
+    public DbSet<CustomizationType> CustomizationTypes => Set<CustomizationType>();
+    public DbSet<CustomizationTypeItem> CustomizationTypeItems => Set<CustomizationTypeItem>();
     public DbSet<SalesChannel> SalesChannels => Set<SalesChannel>();
     public DbSet<OrderStatus> OrderStatuses => Set<OrderStatus>();
     public DbSet<Order> Orders => Set<Order>();
@@ -55,7 +56,6 @@ public class RangoJaDbContext : DbContext
     public DbSet<Coupon> Coupons => Set<Coupon>();
 
     private readonly HashSet<BaseEntity> _physicalDeletes = new(ReferenceEqualityComparer.Instance);
-
     public void HardDelete(BaseEntity entity)
     {
         _physicalDeletes.Add(entity);
@@ -85,7 +85,10 @@ public class RangoJaDbContext : DbContext
         foreach (var entry in ChangeTracker.Entries<BaseEntity>())
         {
             if (entry.Entity is User user && entry.State is EntityState.Added or EntityState.Modified)
+            {
                 user.Email = user.Email.Trim().ToLowerInvariant();
+            }
+
             if (entry.State == EntityState.Added)
             {
                 entry.Entity.CreatedAt = now;
@@ -112,18 +115,20 @@ public class RangoJaDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(RangoJaDbContext).Assembly);
         foreach (var entity in modelBuilder.Model.GetEntityTypes().Where(x => typeof(BaseEntity).IsAssignableFrom(x.ClrType)))
-        foreach (var property in entity.GetProperties().Where(x => x.ClrType == typeof(string) && x.GetMaxLength() is null))
         {
-            var limit = property.Name switch
+            foreach (var property in entity.GetProperties().Where(x => x.ClrType == typeof(string) && x.GetMaxLength() is null))
             {
-                "Description" or "Observations" or "Ingredients" or "NutritionalInformation" => 4000,
-                "ReceiptURL" => 2048,
-                "PasswordHash" or "TokenHash" => 1024,
-                "Email" => 320,
-                "Street" or "AdditionalInfo" or "Value" => 500,
-                _ => 200
-            };
-            property.SetMaxLength(limit);
+                var limit = property.Name switch
+                {
+                    "Description" or "Observations" or "Ingredients" or "NutritionalInformation" => 4000,
+                    "ReceiptURL" => 2048,
+                    "PasswordHash" or "TokenHash" => 1024,
+                    "Email" => 320,
+                    "Street" or "AdditionalInfo" or "Value" => 500,
+                    _ => 200
+                };
+                property.SetMaxLength(limit);
+            }
         }
     }
 }

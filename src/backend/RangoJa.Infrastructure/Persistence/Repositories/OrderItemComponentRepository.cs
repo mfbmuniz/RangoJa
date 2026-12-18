@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class OrderItemComponentRepository(RangoJaDbContext context) : Repository<OrderItemComponent>(context), IOrderItemComponentRepository;
+public sealed class OrderItemComponentRepository(RangoJaDbContext context) : Repository<OrderItemComponent>(context), IOrderItemComponentRepository
+{
+}

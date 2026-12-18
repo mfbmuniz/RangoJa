@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class RestaurantAddressRepository(RangoJaDbContext context) : Repository<RestaurantAddress>(context), IRestaurantAddressRepository;
+public sealed class RestaurantAddressRepository(RangoJaDbContext context) : Repository<RestaurantAddress>(context), IRestaurantAddressRepository
+{
+}

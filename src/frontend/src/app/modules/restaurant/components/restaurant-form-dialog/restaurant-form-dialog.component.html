@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>{{ restaurant ? 'Editar restaurante' : 'Novo restaurante' }}</h2>
+<mat-dialog-content>
+  <form id="restaurant-form" [formGroup]="form" (ngSubmit)="save()">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <div class="form-grid">
+      <mat-form-field>
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error>Informe o nome.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="restaurantStatus">
+          <mat-option [value]="1">Ativo</mat-option>
+          <mat-option [value]="2">Inativo</mat-option>
+          <mat-option [value]="3">Suspenso</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="full">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="description"></textarea>
+      </mat-form-field>
+    </div>
+    <app-contact-editor
+      [required]="true"
+      [value]="contacts()"
+      (valueChange)="contacts.set($event)"
+    />
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" [disabled]="busy()">Cancelar</button>
+  <button mat-flat-button form="restaurant-form" type="submit" [disabled]="busy()">
+    Salvar restaurante
+  </button>
+</mat-dialog-actions>

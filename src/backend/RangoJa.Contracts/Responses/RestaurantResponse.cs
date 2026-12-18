@@ -4,11 +4,31 @@ namespace RangoJa.Contracts.Responses;
 
 public sealed class RestaurantResponse
 {
-    public long Id { get; set; }
+    public List<AddressResponse> Addresses { get; set; } = [];
+    public List<PhoneResponse> Phones { get; set; } = [];
+    public long Id
+    {
+        get; set;
+    }
     public string Name { get; set; } = string.Empty;
-    public RestaurantStatus RestaurantStatus { get; set; }
-    public string? Description { get; set; }
-    public DateTime CreatedAt { get; set; }
-    public DateTime? ModifiedAt { get; set; }
-    public DateTime? DeletedAt { get; set; }
+    public RestaurantStatus RestaurantStatus
+    {
+        get; set;
+    }
+    public string? Description
+    {
+        get; set;
+    }
+    public DateTime CreatedAt
+    {
+        get; set;
+    }
+    public DateTime? ModifiedAt
+    {
+        get; set;
+    }
+    public DateTime? DeletedAt
+    {
+        get; set;
+    }
 }

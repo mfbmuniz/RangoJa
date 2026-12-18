@@ -6,11 +6,20 @@ namespace RangoJa.Contracts.Requests;
 public sealed class UpdateUserConfigurationRequest
 {
     [Range(1, long.MaxValue)]
-    public long UserId { get; set; }
+    public long UserId
+    {
+        get; set;
+    }
+
     [Required, StringLength(200)]
     public string Key { get; set; } = string.Empty;
+
     [Required, StringLength(200)]
     public string Value { get; set; } = string.Empty;
+
     [StringLength(4000)]
-    public string? Description { get; set; }
+    public string? Description
+    {
+        get; set;
+    }
 }

@@ -1,0 +1,59 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Gestão local</p>
+      <h1>Restaurantes</h1>
+      <p class="muted">Conheça e organize os estabelecimentos da plataforma.</p>
+    </div>
+    @if (session.hasRole('ADMIN')) {
+      <button mat-flat-button (click)="edit(null)">Novo restaurante</button>
+    }
+  </div>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button mat-button (click)="load()">Tentar novamente</button>
+  }
+  <div class="cards">
+    @for (restaurant of restaurants(); track restaurant.id) {
+      <article class="card">
+        <span class="badge">
+          {{
+            restaurant.restaurantStatus === 1
+              ? 'Ativo'
+              : restaurant.restaurantStatus === 2
+                ? 'Inativo'
+                : 'Suspenso'
+          }}
+        </span>
+        <h2>{{ restaurant.name }}</h2>
+        <p class="muted">{{ restaurant.description || 'Sem descrição.' }}</p>
+        @for (address of restaurant.addresses; track $index) {
+          <p>
+            {{ address.street }}, {{ address.number }} · {{ address.neighborhood }}
+            <br />
+            CEP
+            {{ address.postalCode }}
+          </p>
+        }
+        @for (phone of restaurant.phones; track $index) {
+          <p class="muted">{{ phone.number }}</p>
+        }
+        @if (session.hasRole('ADMIN')) {
+          <div class="actions">
+            <button mat-stroked-button (click)="edit(restaurant)">Editar</button>
+            <button mat-button (click)="remove(restaurant)">Remover</button>
+          </div>
+        }
+      </article>
+    }
+  </div>
+  @if (!loading() && !error() && !restaurants().length) {
+    <p class="empty">Nenhum restaurante cadastrado.</p>
+  }
+  @if (!session.hasRole('ADMIN')) {
+    <p class="notice">A edição cadastral de restaurantes está restrita a ADMIN na API atual.</p>
+  }
+</section>

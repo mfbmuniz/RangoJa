@@ -5,8 +5,18 @@ namespace RangoJa.Contracts.Requests;
 
 public sealed class UpdateGlobalConfigurationRequest
 {
-    public decimal ServiceTax { get; set; }
-    public decimal MaxDeliveryRadius { get; set; }
+    public decimal ServiceTax
+    {
+        get; set;
+    }
+    public decimal MaxDeliveryRadius
+    {
+        get; set;
+    }
+
     [StringLength(4000)]
-    public string? Description { get; set; }
+    public string? Description
+    {
+        get; set;
+    }
 }

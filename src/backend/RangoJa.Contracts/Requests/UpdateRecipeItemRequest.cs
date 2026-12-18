@@ -6,10 +6,24 @@ namespace RangoJa.Contracts.Requests;
 public sealed class UpdateRecipeItemRequest
 {
     [Range(1, long.MaxValue)]
-    public long MenuItemId { get; set; }
+    public long MenuItemId
+    {
+        get; set;
+    }
+
     [Range(1, long.MaxValue)]
-    public long IngredientItemId { get; set; }
-    public decimal Quantity { get; set; }
+    public long IngredientItemId
+    {
+        get; set;
+    }
+    public decimal Quantity
+    {
+        get; set;
+    }
+
     [StringLength(4000)]
-    public string? Description { get; set; }
+    public string? Description
+    {
+        get; set;
+    }
 }

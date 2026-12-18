@@ -1,0 +1,129 @@
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+}
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid var(--line);
+  padding: 32px 18px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+}
+.brand {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0 14px;
+}
+.brand span {
+  color: var(--brand);
+}
+.sidebar-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+  margin: 35px 14px 16px;
+}
+nav {
+  display: grid;
+  gap: 4px;
+}
+nav a {
+  padding: 11px 14px;
+  color: #52616b;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 0.86rem;
+}
+nav a:hover {
+  background: #f5f5f5;
+}
+nav a.active {
+  background: #fbeceb;
+  color: #a32424;
+  font-weight: 700;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 28px 14px 0;
+  font-size: 0.73rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+header {
+  height: 80px;
+  background: #ffffffc9;
+  border-bottom: 1px solid var(--line);
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header span {
+  font-size: 0.85rem;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+main {
+  padding: 40px 36px;
+}
+footer {
+  padding: 12px 36px 24px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.mobile-menu {
+  display: none;
+}
+.scrim {
+  display: none;
+}
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    z-index: 30;
+    left: -250px;
+    transition: left 0.18s;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  .mobile-menu {
+    display: block;
+  }
+  header {
+    padding: 0 16px;
+  }
+  .account {
+    gap: 6px;
+  }
+  main {
+    padding: 26px 16px;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    background: #0005;
+    z-index: 20;
+  }
+  header > .muted {
+    display: none;
+  }
+}

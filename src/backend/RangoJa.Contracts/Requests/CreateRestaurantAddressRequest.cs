@@ -5,9 +5,20 @@ namespace RangoJa.Contracts.Requests;
 public sealed class CreateRestaurantAddressRequest
 {
     [Range(1, long.MaxValue)]
-    public long RestaurantId { get; set; }
+    public long RestaurantId
+    {
+        get; set;
+    }
+
     [Range(1, long.MaxValue)]
-    public long AddressId { get; set; }
+    public long AddressId
+    {
+        get; set;
+    }
+
     [StringLength(4000)]
-    public string? Description { get; set; }
+    public string? Description
+    {
+        get; set;
+    }
 }

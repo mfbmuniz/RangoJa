@@ -12,6 +12,7 @@ public sealed class AddressConfiguration : IEntityTypeConfiguration<Address>
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         builder.HasQueryFilter(x => x.DeletedAt == null);
-        builder.HasOne(x => x.City).WithMany(x => x.Addresses).HasForeignKey(x => x.CityId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.City).WithMany(x => x.Addresses).HasForeignKey(x => x.CityId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

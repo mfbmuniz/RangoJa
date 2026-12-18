@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.AspNetCore.Hosting;
@@ -16,15 +16,10 @@ namespace RangoJa.API.Controllers;
 public class DatabaseExplorerController : ControllerBase
 {
     private readonly IDatabaseExplorerService _service;
-
     private readonly IWebHostEnvironment _environment;
-
-    public DatabaseExplorerController(
-        IDatabaseExplorerService service,
-        IWebHostEnvironment environment)
+    public DatabaseExplorerController(IDatabaseExplorerService service, IWebHostEnvironment environment)
     {
         _service = service;
-
         _environment = environment;
     }
 
@@ -40,18 +35,14 @@ public class DatabaseExplorerController : ControllerBase
     }
 
     [HttpGet("schema/{tableName}")]
-    public ActionResult<IEnumerable<DatabaseColumnResponse>>
-        GetTableSchema(string tableName)
+    public ActionResult<IEnumerable<DatabaseColumnResponse>> GetTableSchema(string tableName)
     {
         if (!_environment.IsDevelopment())
         {
             return NotFound();
         }
 
-        var result = _service
-            .GetTableSchema(tableName)
-            .ToList();
-
+        var result = _service.GetTableSchema(tableName).ToList();
         if (result.Count == 0)
         {
             return NotFound(new
@@ -65,8 +56,7 @@ public class DatabaseExplorerController : ControllerBase
     }
 
     [HttpPost("query")]
-    public ActionResult<SqlQueryResponse> ExecuteQuery(
-        [FromBody] SqlQueryRequest request)
+    public ActionResult<SqlQueryResponse> ExecuteQuery([FromBody] SqlQueryRequest request)
     {
         if (!_environment.IsDevelopment())
         {
@@ -75,9 +65,7 @@ public class DatabaseExplorerController : ControllerBase
 
         try
         {
-            var result = _service.ExecuteQuery(
-                request.Sql);
-
+            var result = _service.ExecuteQuery(request.Sql);
             return Ok(result);
         }
         catch (Exception ex)

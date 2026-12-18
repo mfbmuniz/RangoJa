@@ -6,5 +6,8 @@ namespace RangoJa.Domain.Entities;
 public partial class Restaurant : BaseEntity
 {
     public string Name { get; set; } = string.Empty;
-    public RestaurantStatus RestaurantStatus { get; set; }
+    public RestaurantStatus RestaurantStatus
+    {
+        get; set;
+    }
 }

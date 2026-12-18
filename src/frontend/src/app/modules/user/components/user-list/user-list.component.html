@@ -1,0 +1,70 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Administração</p>
+      <h1>Usuários</h1>
+    </div>
+    <button mat-flat-button (click)="edit(null)">Novo usuário</button>
+  </div>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button mat-button (click)="load()">Tentar novamente</button>
+  }
+  <form class="actions" (submit)="$event.preventDefault(); find()">
+    <mat-form-field>
+      <mat-label>Pesquisar por nome</mat-label>
+      <input matInput [formControl]="search" />
+    </mat-form-field>
+    <button mat-stroked-button [disabled]="loading()">Pesquisar</button>
+    <button mat-button type="button" (click)="searchResults.set(null); load()">Ver todos</button>
+  </form>
+  @if (searchResults(); as results) {
+    <section class="panel">
+      <h2>Resultado da pesquisa</h2>
+      @for (result of results; track result.id) {
+        <p>
+          {{ result.name }} · {{ result.email }}
+          <button mat-button (click)="editResult(result.id)">Abrir cadastro</button>
+        </p>
+      }
+      @if (!results.length) {
+        <p class="empty">Nenhum usuário encontrado.</p>
+      }
+    </section>
+  }
+  <div class="panel table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              {{
+                user.userStatus === 1 ? 'Ativo' : user.userStatus === 2 ? 'Inativo' : 'Bloqueado'
+              }}
+            </td>
+            <td>
+              <button mat-button (click)="edit(user)">Editar</button>
+              <button mat-button (click)="remove(user)">Remover</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (!loading() && !error() && !users().length) {
+      <p class="empty">Nenhum usuário cadastrado.</p>
+    }
+  </div>
+</section>

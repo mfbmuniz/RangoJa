@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class PermissionRepository(RangoJaDbContext context) : Repository<Permission>(context), IPermissionRepository;
+public sealed class PermissionRepository(RangoJaDbContext context) : Repository<Permission>(context), IPermissionRepository
+{
+}

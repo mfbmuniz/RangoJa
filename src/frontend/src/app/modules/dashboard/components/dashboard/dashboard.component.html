@@ -1,0 +1,38 @@
+<section class="page">
+  <p class="eyebrow">Bem-vindo ao RangoJá</p>
+  <h1>Seu dia, mais bem servido.</h1>
+  <p class="muted">Pedidos e gestão do restaurante em um só lugar.</p>
+  @if (session.profileError()) {
+    <div class="notice" role="status">
+      <h2>Sua conta entrou. Seu perfil ainda não está disponível.</h2>
+      <p>{{ session.profileError() }}</p>
+      <p>Não foi possível carregar suas opções de acesso. Tente consultar seu perfil novamente.</p>
+      <button mat-stroked-button (click)="retry()" [disabled]="busy()">
+        Consultar perfil novamente
+      </button>
+    </div>
+  } @else {
+    <div class="welcome panel">
+      <div>
+        <span class="eyebrow">Tudo pronto para começar</span>
+        <h2>Olá, {{ session.principal()?.profile?.name }}.</h2>
+        <p>Escolha uma opção no menu para continuar.</p>
+        @if (session.hasRole('CLIENT', 'RESTAURANTOWNER', 'RESTAURANTEMPLOYEE')) {
+          <a mat-flat-button routerLink="/app/orders/new">Fazer um pedido</a>
+        }
+      </div>
+      <div class="welcome-mark" aria-hidden="true">
+        R
+        <span>J</span>
+      </div>
+    </div>
+  }
+  <div class="cards">
+    <article class="card">
+      <p class="eyebrow">Seu cadastro</p>
+      <h2>Informações sempre por perto.</h2>
+      <p class="muted">Consulte seus dados, endereços e telefones.</p>
+      <a routerLink="/app/profile">Acessar meu perfil →</a>
+    </article>
+  </div>
+</section>

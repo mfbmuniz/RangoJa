@@ -5,6 +5,12 @@ namespace RangoJa.Domain.Entities;
 
 public partial class UserPhone : BaseEntity
 {
-    public long UserId { get; set; }
-    public long PhoneId { get; set; }
+    public long UserId
+    {
+        get; set;
+    }
+    public long PhoneId
+    {
+        get; set;
+    }
 }

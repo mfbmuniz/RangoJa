@@ -1,0 +1,14 @@
+.extra-row {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+.extra-row mat-form-field {
+  max-width: 160px;
+}
+@media (max-width: 600px) {
+  .extra-row {
+    flex-wrap: wrap;
+  }
+}

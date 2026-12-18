@@ -2,4 +2,6 @@ using RangoJa.Domain.Entities;
 
 namespace RangoJa.Core.Interfaces.Repositories;
 
-public interface IRestaurantPhoneRepository : IRepository<RestaurantPhone>;
+public interface IRestaurantPhoneRepository : IRepository<RestaurantPhone>
+{
+}

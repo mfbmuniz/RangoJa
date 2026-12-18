@@ -1,0 +1,69 @@
+<section class="page">
+  <p class="eyebrow">Gestão do restaurante</p>
+  <h1>Estoque</h1>
+  <p class="muted">Cadastros e quantidades informados pela API.</p>
+  <app-restaurant-selector (selected)="select($event)" />
+  @if (restaurant()) {
+    <div class="panel">
+      <div class="page-header">
+        <h2>{{ restaurant()?.name }}</h2>
+        @if (canCreate()) {
+          <button mat-flat-button (click)="edit(null)">Novo item</button>
+        }
+      </div>
+      <form class="actions" [formGroup]="form" (ngSubmit)="page = 0; load()">
+        <mat-form-field>
+          <mat-label>Pesquisar pelo nome</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <button mat-stroked-button [disabled]="loading()">Pesquisar</button>
+      </form>
+      @if (loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Quantidade física</th>
+              <th>Reservada</th>
+              <th>Mínima</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.currentQuantity }}</td>
+                <td>{{ item.reservedQuantity }}</td>
+                <td>{{ item.minimumQuantity }}</td>
+                <td>
+                  <button mat-button (click)="edit(item)">Editar</button>
+                  @if (canCreate()) {
+                    <button mat-button (click)="remove(item)">Remover</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (!loading() && !error() && !items().length) {
+        <p class="empty">Nenhum item encontrado.</p>
+      }
+      <mat-paginator
+        [length]="total()"
+        [pageIndex]="page"
+        [pageSize]="size"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="paginate($event)"
+        aria-label="Paginação do estoque"
+      />
+    </div>
+  }
+</section>

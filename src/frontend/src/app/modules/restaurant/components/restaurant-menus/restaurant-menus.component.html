@@ -1,0 +1,105 @@
+<section class="page">
+  <p class="eyebrow">Cardápio do restaurante</p>
+  <h1>Cardápios e itens</h1>
+  <app-restaurant-selector (selected)="select($event)" />
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (restaurant()) {
+    <div class="panel">
+      <div class="page-header">
+        <h2>Cardápios de {{ restaurant()?.name }}</h2>
+        @if (canCreate()) {
+          <button mat-flat-button (click)="editMenu(null)">Novo cardápio</button>
+        }
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of menus(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.menuStatus === 1 ? 'Ativo' : 'Inativo' }}</td>
+                <td>
+                  <button mat-button (click)="selectMenu(item.id)">Ver itens</button>
+                  <button mat-button (click)="editMenu(item)">Editar</button>
+                  <button mat-button (click)="activate(item)" [disabled]="item.menuStatus === 1">
+                    Ativar
+                  </button>
+                  @if (canCreate()) {
+                    <button mat-button (click)="removeMenu(item)">Remover</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (!loading() && !error() && !menus().length) {
+        <p class="empty">Nenhum cardápio encontrado.</p>
+      }
+    </div>
+  }
+  @if (menu()) {
+    <div class="panel">
+      <div class="page-header">
+        <h2>Itens · {{ menu()?.name }}</h2>
+        @if (canCreate()) {
+          <button mat-flat-button (click)="editItem(null)">Novo item</button>
+        }
+      </div>
+      <form class="actions" [formGroup]="form" (ngSubmit)="page = 0; loadItems()">
+        <mat-form-field>
+          <mat-label>Nome do item</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <button mat-stroked-button [disabled]="loading()">Pesquisar</button>
+      </form>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Preparo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items(); track item.id) {
+              <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.price | currency: 'BRL' }}</td>
+                <td>{{ item.preparationTimeMinutes }} min</td>
+                <td>
+                  <button mat-button (click)="editItem(item)">Editar</button>
+                  @if (canCreate()) {
+                    <button mat-button (click)="removeItem(item)">Remover</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="total()"
+        [pageIndex]="page"
+        [pageSize]="size"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="paginate($event)"
+        aria-label="Paginação dos itens"
+      />
+    </div>
+  }
+</section>

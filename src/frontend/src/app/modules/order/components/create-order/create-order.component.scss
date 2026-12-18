@@ -1,0 +1,30 @@
+.order-columns {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 24px;
+  align-items: start;
+}
+.cart {
+  position: sticky;
+  top: 20px;
+}
+.cart article {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+dd {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .order-columns {
+    grid-template-columns: 1fr;
+  }
+  .cart {
+    position: static;
+  }
+}

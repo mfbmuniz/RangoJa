@@ -5,6 +5,12 @@ namespace RangoJa.Domain.Entities;
 
 public partial class PermissionRole : BaseEntity
 {
-    public long RoleId { get; set; }
-    public long PermissionId { get; set; }
+    public long RoleId
+    {
+        get; set;
+    }
+    public long PermissionId
+    {
+        get; set;
+    }
 }

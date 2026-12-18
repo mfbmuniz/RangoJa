@@ -1,0 +1,17 @@
+<div class="selector">
+  <mat-form-field>
+    <mat-label>Restaurante</mat-label>
+    <mat-select [disabled]="loading()" (selectionChange)="select($event.value)">
+      @for (restaurant of restaurants(); track restaurant.id) {
+        <mat-option [value]="restaurant.id">{{ restaurant.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <button mat-button (click)="load()" [disabled]="loading()">Atualizar opções</button>
+</div>
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (!loading() && !error() && !restaurants().length) {
+  <p class="muted">Nenhum restaurante disponível para este contexto.</p>
+}

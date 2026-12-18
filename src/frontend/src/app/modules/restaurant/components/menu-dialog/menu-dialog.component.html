@@ -1,0 +1,32 @@
+<h2 mat-dialog-title>{{ data.menu ? 'Editar cardápio' : 'Novo cardápio' }}</h2>
+<mat-dialog-content>
+  <form id="menu-form" [formGroup]="form" (ngSubmit)="save()">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <mat-form-field>
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error>Informe o nome.</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+    <div class="form-grid">
+      <mat-form-field>
+        <mat-label>Início da vigência</mat-label>
+        <input matInput type="date" formControlName="startMenuDate" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Fim da vigência</mat-label>
+        <input matInput type="date" formControlName="endMenuDate" />
+      </mat-form-field>
+    </div>
+    <p class="muted">A ativação do cardápio é feita na listagem. A API mantém apenas um ativo.</p>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" [disabled]="busy()">Cancelar</button>
+  <button mat-flat-button form="menu-form" type="submit" [disabled]="busy()">Salvar</button>
+</mat-dialog-actions>

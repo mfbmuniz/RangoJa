@@ -154,7 +154,10 @@ public partial class RestaurantMenuItem
 {
     public RestaurantMenu RestaurantMenu { get; set; } = null!;
     public Category Category { get; set; } = null!;
-    public RestaurantInventory? Inventory { get; set; }
+    public RestaurantInventory? Inventory
+    {
+        get; set;
+    }
     public ICollection<RecipeItem> RecipeIngredients { get; set; } = new List<RecipeItem>();
     public ICollection<RecipeItem> IngredientInRecipes { get; set; } = new List<RecipeItem>();
     public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
@@ -174,8 +177,14 @@ public partial class Order
     public SalesChannel SalesChannel { get; set; } = null!;
     public OrderStatus OrderStatus { get; set; } = null!;
     public ICollection<OrderItem> Items { get; set; } = new List<OrderItem>();
-    public Delivery? Delivery { get; set; }
-    public Payment? Payment { get; set; }
+    public Delivery? Delivery
+    {
+        get; set;
+    }
+    public Payment? Payment
+    {
+        get; set;
+    }
 }
 
 public partial class SalesChannel
@@ -204,7 +213,10 @@ public partial class OrderItemComponent
 public partial class Delivery
 {
     public Order Order { get; set; } = null!;
-    public User? DeliveryBoy { get; set; }
+    public User? DeliveryBoy
+    {
+        get; set;
+    }
     public FreightCharge FreightCharge { get; set; } = null!;
     public Address OriginAddress { get; set; } = null!;
     public Address DestinationAddress { get; set; } = null!;
@@ -219,8 +231,14 @@ public partial class Payment
 {
     public Order Order { get; set; } = null!;
     public PaymentProvider PaymentProvider { get; set; } = null!;
-    public AntiFraudAnalysis? AntiFraudAnalysis { get; set; }
-    public PaymentReceipt? PaymentReceipt { get; set; }
+    public AntiFraudAnalysis? AntiFraudAnalysis
+    {
+        get; set;
+    }
+    public PaymentReceipt? PaymentReceipt
+    {
+        get; set;
+    }
 }
 
 public partial class PaymentProvider
@@ -230,11 +248,16 @@ public partial class PaymentProvider
 
 public partial class AntiFraudAnalysis
 {
-    public Payment? Payment { get; set; }
+    public Payment? Payment
+    {
+        get; set;
+    }
 }
 
 public partial class PaymentReceipt
 {
-    public Payment? Payment { get; set; }
+    public Payment? Payment
+    {
+        get; set;
+    }
 }
-

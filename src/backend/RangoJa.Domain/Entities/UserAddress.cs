@@ -5,6 +5,12 @@ namespace RangoJa.Domain.Entities;
 
 public partial class UserAddress : BaseEntity
 {
-    public long UserId { get; set; }
-    public long AddressId { get; set; }
+    public long UserId
+    {
+        get; set;
+    }
+    public long AddressId
+    {
+        get; set;
+    }
 }

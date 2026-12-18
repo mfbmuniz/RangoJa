@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class UserAddressRepository(RangoJaDbContext context) : Repository<UserAddress>(context), IUserAddressRepository;
+public sealed class UserAddressRepository(RangoJaDbContext context) : Repository<UserAddress>(context), IUserAddressRepository
+{
+}

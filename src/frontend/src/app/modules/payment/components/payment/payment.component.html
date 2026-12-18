@@ -1,0 +1,41 @@
+<section class="page">
+  <p class="eyebrow">Finalização</p>
+  <h1>Pagamento do pedido #{{ orderId }}</h1>
+  <p class="muted">Selecione um provedor disponibilizado para este pedido pela API.</p>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button mat-button (click)="load()">Consultar opções novamente</button>
+  }
+  @if (payment(); as result) {
+    <div class="panel">
+      <h2>{{ label(result.status) }}</h2>
+      <p>{{ result.value | currency: 'BRL' }}</p>
+      <p class="muted">Esse resultado foi retornado pelo backend.</p>
+    </div>
+  }
+  @if (providers().length) {
+    <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field>
+        <mat-label>Provedor</mat-label>
+        <mat-select formControlName="paymentProviderId">
+          @for (provider of providers(); track provider.id) {
+            <mat-option [value]="provider.id">{{ provider.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>Selecione um provedor.</mat-error>
+      </mat-form-field>
+      <p>A API validará se o pedido pode receber este pagamento ou uma nova tentativa.</p>
+      <button mat-flat-button [disabled]="submitting() || loading()">Solicitar pagamento</button>
+    </form>
+  }
+  @if (!loading() && !error() && !providers().length) {
+    <p class="notice">A API não retornou opções de pagamento disponíveis para este pedido.</p>
+  }
+  <div class="actions">
+    <a mat-stroked-button [routerLink]="['/app/orders', orderId]">Ver pedido</a>
+    <a mat-button routerLink="/app/orders/mine">Meus pedidos</a>
+  </div>
+</section>

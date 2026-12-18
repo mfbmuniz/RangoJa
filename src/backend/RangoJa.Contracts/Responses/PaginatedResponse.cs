@@ -1,0 +1,18 @@
+namespace RangoJa.Contracts.Responses;
+
+public sealed class PaginatedResponse<T>
+{
+    public IReadOnlyList<T> Items { get; set; } = [];
+    public int PageNumber
+    {
+        get; set;
+    }
+    public int PageSize
+    {
+        get; set;
+    }
+    public long TotalCount
+    {
+        get; set;
+    }
+}

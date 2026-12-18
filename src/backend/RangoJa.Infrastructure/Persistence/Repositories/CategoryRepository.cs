@@ -4,4 +4,6 @@ using RangoJa.Infrastructure.Persistence.Database;
 
 namespace RangoJa.Infrastructure.Persistence.Repositories;
 
-public sealed class CategoryRepository(RangoJaDbContext context) : Repository<Category>(context), ICategoryRepository;
+public sealed class CategoryRepository(RangoJaDbContext context) : Repository<Category>(context), ICategoryRepository
+{
+}
