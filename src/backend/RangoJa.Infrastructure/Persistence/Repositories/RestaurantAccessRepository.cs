@@ -16,8 +16,30 @@ public sealed class RestaurantAccessRepository : IRestaurantAccessRepository
     public Task<bool> IsAdministratorAsync(long userId, CancellationToken cancellationToken)
     {
         return _context.UserRoles.AnyAsync(
-            link => link.UserId == userId && link.Role.Name == "ADMIN",
+            link => link.UserId == userId &&
+                (link.Role.Name == "ADMIN" || link.Role.Name == "DEV"),
             cancellationToken);
+    }
+
+    public Task<bool> HasRoleAsync(long userId, string roleName, CancellationToken cancellationToken)
+    {
+        return _context.UserRoles.AnyAsync(
+            link => link.UserId == userId && link.Role.Name == roleName,
+            cancellationToken);
+    }
+
+    public async Task<bool> CanBrowseAsync(
+        long restaurantId, long userId, CancellationToken cancellationToken)
+    {
+        if (await IsAdministratorAsync(userId, cancellationToken))
+            return true;
+
+        var isStaff = await _context.UserRoles.AnyAsync(link => link.UserId == userId &&
+            (link.Role.Name == "RESTAURANTOWNER" ||
+             link.Role.Name == "RESTAURANTEMPLOYEE" ||
+             link.Role.Name == "TECHSUPPORT"), cancellationToken);
+
+        return !isStaff || await CanManageAsync(restaurantId, userId, cancellationToken);
     }
 
     public Task<bool> IsOwnerAsync(long restaurantId, long userId, CancellationToken cancellationToken)

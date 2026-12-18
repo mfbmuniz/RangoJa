@@ -97,7 +97,7 @@ public sealed class OrderController : ControllerBase
     }
 
     [HttpGet("~/api/restaurants/{restaurantId:long}/orders")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER + "," + RoleNames.RESTAURANTEMPLOYEE)]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER + "," + RoleNames.RESTAURANTEMPLOYEE)]
     [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
     [ProducesResponseType(typeof(PaginatedResponse<OrderResponse>), 200)]
     [ProducesResponseType(501)]
@@ -118,7 +118,7 @@ public sealed class OrderController : ControllerBase
     }
 
     [HttpGet("~/api/restaurants/{restaurantId:long}/orders/history")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER + "," + RoleNames.RESTAURANTEMPLOYEE)]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER + "," + RoleNames.RESTAURANTEMPLOYEE)]
     [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
     [ProducesResponseType(typeof(PaginatedResponse<OrderResponse>), 200)]
     [ProducesResponseType(501)]

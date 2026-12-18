@@ -11,6 +11,7 @@ public sealed class PermissionRoleRepository(RangoJaDbContext context) : Reposit
 
     public Task<IReadOnlyList<PermissionResponse>> GetPermissionsByRoleAsync(RoleResponse role, CancellationToken cancellationToken)
     {
+        //retorna todas as ppermissões associadas a este role, atraves da tabela PermissionRole
         throw new NotImplementedException();
     }
 

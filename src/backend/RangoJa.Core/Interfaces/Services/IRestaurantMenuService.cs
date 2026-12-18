@@ -83,7 +83,7 @@ public interface IRestaurantMenuService
         long callerUserId,
         CancellationToken cancellationToken);
 
-    Task<RecipeResponse> GetRecipeAsync(
+    Task<RecipeResponse?> GetRecipeAsync(
         long restaurantId,
         long itemId,
         long callerUserId,

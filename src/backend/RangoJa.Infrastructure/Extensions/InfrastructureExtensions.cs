@@ -87,6 +87,8 @@ public static class InfrastructureExtensions
         services.AddScoped<IContactLinks, ContactLinks>();
         services.AddScoped<IAccessTokenGenerator, JwtAccessTokenGenerator>();
         services.AddScoped<IRecoveryEmailSender, SmtpRecoveryEmailSender>();
+        services.AddScoped<ICustomizationTypeItemsRepository, CustomizationTypeItemsRepository>();
+        services.AddScoped<ICustomizationTypesRepository, CustomizationTypesRepository>();
         var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("Chave JWT não configurada.");
         if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
         {

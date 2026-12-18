@@ -6,12 +6,24 @@ using RangoJa.Domain.Entities;
 
 namespace RangoJa.Core.Services;
 
-public sealed class LocationService(
-    ICountryRepository countries,
-    IStateRepository states,
-    ICityRepository cities,
-    IUnitOfWork work) : ILocationService
+public sealed class LocationService : ILocationService
 {
+    private readonly ICountryRepository countries;
+    private readonly IStateRepository states;
+    private readonly ICityRepository cities;
+    private readonly IUnitOfWork work;
+
+    public LocationService(
+        ICountryRepository countries,
+        IStateRepository states,
+        ICityRepository cities,
+        IUnitOfWork work)
+    {
+        this.countries = countries;
+        this.states = states;
+        this.cities = cities;
+        this.work = work;
+    }
     public async Task<IReadOnlyList<CountryResponse>> GetCountryAsync()
     {
         return (await countries.GetAllAsync()).Select(x => new CountryResponse

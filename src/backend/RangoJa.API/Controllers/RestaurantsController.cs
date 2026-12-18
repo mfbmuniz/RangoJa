@@ -53,9 +53,8 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
 
     [HttpGet("~/api/restaurants/available")]
     [Authorize]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(PaginatedResponse<RestaurantResponse>), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -72,9 +71,8 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
 
     [HttpGet("~/api/restaurants/my-restaurants")]
     [Authorize]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(PaginatedResponse<RestaurantResponse>), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -91,9 +89,8 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
 
     [HttpGet("~/api/restaurants/{restaurantId:long}/owners")]
     [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(IReadOnlyList<RestaurantOwnerResponse>), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -112,9 +109,8 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
 
     [HttpGet("~/api/restaurants/{restaurantId:long}/owners/{userId:long}")]
     [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(RestaurantOwnerDetailsResponse), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -133,9 +129,8 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
 
     [HttpPost("~/api/restaurants/{restaurantId:long}/owners")]
     [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(RestaurantOwnerResponse), 201)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -153,10 +148,9 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
     }
 
     [HttpGet("~/api/restaurants/{restaurantId:long}/employees")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(IReadOnlyList<RestaurantEmployeeResponse>), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -174,10 +168,9 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
     }
 
     [HttpGet("~/api/restaurants/{restaurantId:long}/employees/{userId:long}")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(RestaurantEmployeeDetailsResponse), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -195,10 +188,9 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
     }
 
     [HttpPost("~/api/restaurants/{restaurantId:long}/employees")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(RestaurantEmployeeResponse), 201)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -216,10 +208,9 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
     }
 
     [HttpPost("~/api/restaurants/{restaurantId:long}/employees/new-user")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(RestaurantEmployeeDetailsResponse), 201)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]
@@ -237,10 +228,9 @@ public sealed class RestaurantsController(IRestaurantService service) : Controll
     }
 
     [HttpPut("~/api/restaurants/{restaurantId:long}/employees/{userId:long}")]
-    [Authorize(Roles = RoleNames.RESTAURANTOWNER)]
-    [EndpointDescription("Pendente de implementação de negócio. O service lança NotImplementedException; autorização contextual ainda precisa ser implementada.")]
+    [Authorize(Roles = RoleNames.ADMIN + "," + RoleNames.RESTAURANTOWNER)]
+    [EndpointDescription("Consulta ou mantém os dados conforme as permissões do usuário.")]
     [ProducesResponseType(typeof(RestaurantEmployeeDetailsResponse), 200)]
-    [ProducesResponseType(501)]
     [ProducesResponseType(400)]
     [ProducesResponseType(401)]
     [ProducesResponseType(403)]

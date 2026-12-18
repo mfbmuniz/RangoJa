@@ -57,9 +57,30 @@ public sealed class UserService : IUserService
         };
     }
 
-    public Task<UserResponse> UpdateProfileAsync(UpdateProfileRequest request,long callerUserId,CancellationToken cancellationToken)
+    public async Task<UserResponse> UpdateProfileAsync(
+        UpdateProfileRequest request,
+        long callerUserId,
+        CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var user = await _userRepository.GetByIdAsync(
+            callerUserId, cancellationToken: cancellationToken);
+        if (user is null)
+            throw new KeyNotFoundException("Usuário não encontrado.");
+
+        var result = await _accountService.UpdateUserAsync(
+            callerUserId,
+            new UpdateUserRequest
+            {
+                Name = request.Name,
+                Email = request.Email,
+                Description = request.Description,
+                Addresses = request.Addresses,
+                Phones = request.Phones,
+                UserStatus = user.UserStatus
+            },
+            false);
+        return result.User ?? throw new ArgumentException(
+            result.Error ?? "Não foi possível atualizar o perfil.");
     }
 
     public Task<PaginatedResponse<UserSummaryResponse>> SearchAsync(
